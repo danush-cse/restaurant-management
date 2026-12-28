@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="muted intro">UPI is marked paid only after you confirm it. Showing a QR code does not complete the payment. A payment gateway can be connected later to this same confirmation step.</p>
+<section class="stat-grid">
+  <article class="stat"><p>Cash today</p><strong id="pay-cash">—</strong></article>
+  <article class="stat"><p>UPI today</p><strong id="pay-upi">—</strong></article>
+  <article class="stat"><p>Waiting for confirmation</p><strong id="pay-pending">—</strong></article>
+</section>
+<div id="pending-list" class="stack"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/payments.js') }}"></script>
+{% endblock %}

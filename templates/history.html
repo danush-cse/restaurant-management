@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<form id="history-filters" class="toolbar">
+  <label class="field grow">
+    <span class="sr-only">Search bills</span>
+    <input id="history-q" type="search" placeholder="Bill number or customer">
+  </label>
+  <label class="field"><span class="sr-only">Date</span><input id="history-date" type="date"></label>
+  <label class="field">
+    <span class="sr-only">Method</span>
+    <select id="history-method">
+      <option value="">Cash and UPI</option>
+      <option value="cash">Cash</option>
+      <option value="upi">UPI</option>
+    </select>
+  </label>
+  <button class="btn primary" type="submit">Search</button>
+</form>
+<div id="history-list" class="stack"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

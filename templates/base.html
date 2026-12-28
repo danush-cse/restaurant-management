@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{{ title }} · {{ restaurant.restaurant_name or "Restaurant" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="{{ url_for('static', filename='vendor/lucide.min.js') }}"></script>
+</head>
+<body{% if current_user %} data-role="{{ current_user.role }}"{% endif %}>
+  <div class="app-shell">
+    {% if current_user %}
+    <aside class="sidebar no-print">
+      <div class="brand">
+        {% if restaurant.logo_url %}
+        <img src="{{ restaurant.logo_url }}" alt="" class="brand-logo">
+        {% else %}
+        <span class="brand-mark">R</span>
+        {% endif %}
+        <div>
+          <strong>{{ restaurant.restaurant_name or "Restaurant" }}</strong>
+          <span>Billing</span>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <a href="/dashboard" class="{% if active == 'dashboard' %}active{% endif %}"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a href="/billing" class="{% if active == 'billing' %}active{% endif %}"><i data-lucide="receipt"></i>New bill</a>
+        <a href="/menu" class="{% if active == 'menu' %}active{% endif %}"><i data-lucide="utensils"></i>Menu</a>
+        <a href="/history" class="{% if active == 'history' %}active{% endif %}"><i data-lucide="clock"></i>Bill history</a>
+        <a href="/payments" class="{% if active == 'payments' %}active{% endif %}"><i data-lucide="wallet"></i>Payments</a>
+        {% if current_user.role == 'owner' %}
+        <a href="/reports" class="{% if active == 'reports' %}active{% endif %}"><i data-lucide="bar-chart-3"></i>Reports</a>
+        {% endif %}
+        <a href="/settings" class="{% if active == 'settings' %}active{% endif %}"><i data-lucide="settings"></i>{% if current_user.role == 'owner' %}Settings{% else %}Password{% endif %}</a>
+      </nav>
+      <button type="button" class="btn quiet js-logout"><i data-lucide="log-out"></i>Log out</button>
+    </aside>
+    {% endif %}
+    <div class="workspace">
+      <header class="topbar no-print">
+        <div>
+          <p class="eyebrow">{{ restaurant.restaurant_name or "Restaurant" }}{% if current_user %} · {{ "Admin" if current_user.role == "owner" else "Staff" }}{% endif %}</p>
+          <h1>{{ title }}</h1>
+        </div>
+      </header>
+      <main class="page">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    {% if current_user %}
+    <nav class="bottom-nav no-print">
+      <a href="/dashboard" class="{% if active == 'dashboard' %}active{% endif %}"><i data-lucide="layout-dashboard"></i><span>Home</span></a>
+      <a href="/billing" class="{% if active == 'billing' %}active{% endif %}"><i data-lucide="receipt"></i><span>Bill</span></a>
+      <a href="/menu" class="{% if active == 'menu' %}active{% endif %}"><i data-lucide="utensils"></i><span>Menu</span></a>
+      <a href="/history" class="{% if active == 'history' %}active{% endif %}"><i data-lucide="clock"></i><span>History</span></a>
+      <button type="button" id="more-btn" class="{% if active in ['reports', 'payments', 'settings'] %}active{% endif %}"><i data-lucide="ellipsis"></i><span>More</span></button>
+    </nav>
+    <div id="more-sheet" class="sheet no-print" hidden>
+      <button type="button" class="sheet-backdrop" data-close-sheet></button>
+      <div class="sheet-card">
+        {% if current_user.role == 'owner' %}
+        <a href="/reports"><i data-lucide="bar-chart-3"></i>Reports</a>
+        {% endif %}
+        <a href="/payments"><i data-lucide="wallet"></i>Payments</a>
+        <a href="/settings"><i data-lucide="settings"></i>{% if current_user.role == 'owner' %}Settings{% else %}Password{% endif %}</a>
+        <button type="button" class="js-logout"><i data-lucide="log-out"></i>Log out</button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div id="receipt-modal" class="modal no-print" hidden>
+    <button type="button" class="sheet-backdrop" data-close-receipt></button>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Receipt</h2>
+        <button type="button" class="btn quiet" data-close-receipt>Close</button>
+      </div>
+      <div id="receipt-preview"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn primary" id="print-receipt">Print receipt</button>
+      </div>
+    </div>
+  </div>
+  <div id="print-area" aria-hidden="true"></div>
+  <div id="toasts" class="no-print"></div>
+  <script>
+    window.RESTAURANT = {{ restaurant | tojson }};
+    window.CURRENT_ROLE = {{ (current_user.role if current_user else "") | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stat-grid" id="stat-grid">
+  <article class="stat"><p>Today's sales</p><strong id="today-sales">—</strong></article>
+  <article class="stat"><p>Bills today</p><strong id="today-bills">—</strong></article>
+  <article class="stat"><p>Cash</p><strong id="cash-total">—</strong></article>
+  <article class="stat"><p>UPI</p><strong id="upi-total">—</strong></article>
+  <article class="stat"><p>Pending</p><strong id="pending-total">—</strong><span id="pending-count" class="muted"></span></article>
+  <article class="stat"><p>This week</p><strong id="week-sales">—</strong></article>
+  <article class="stat"><p>This month</p><strong id="month-sales">—</strong></article>
+</section>
+<section class="split">
+  <article class="card">
+    <h2>Last 7 days</h2>
+    <canvas id="sales-chart" height="160"></canvas>
+  </article>
+  <article class="card">
+    <h2>Most sold today</h2>
+    <div id="top-items" class="stack"></div>
+  </article>
+</section>
+<section class="card">
+  <h2>Recent bills</h2>
+  <div id="recent-bills" class="stack"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Sign in · {{ restaurant.restaurant_name or "Restaurant" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <p class="eyebrow">Restaurant billing</p>
+    <h1>{{ restaurant.restaurant_name or "Restaurant" }}</h1>
+    <p class="muted">Sign in to take bills, track cash and UPI, and see today's sales.</p>
+    <p class="muted">Admin username <strong>owner</strong>. Staff username <strong>staff</strong>.</p>
+    <form id="login-form">
+      <label class="field">
+        <span>Username</span>
+        <input name="username" autocomplete="username" required maxlength="80">
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" required maxlength="80">
+      </label>
+      <button class="btn primary full" type="submit">Sign in</button>
+    </form>
+  </main>
+  <div id="toasts"></div>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector("button");
+      button.disabled = true;
+      try {
+        await api("/login", {
+          method: "POST",
+          json: {
+            username: form.username.value,
+            password: form.password.value
+          }
+        });
+        window.location = "/dashboard";
+      } catch (error) {
+        toast(error.message, "error");
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

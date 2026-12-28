@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="billing-layout">
+  <section>
+    <label class="field">
+      <span class="sr-only">Search food</span>
+      <input id="item-search" type="search" placeholder="Search food" autocomplete="off">
+    </label>
+    <div id="category-chips" class="chips"></div>
+    <div id="item-grid" class="item-grid"></div>
+  </section>
+  <aside id="cart-panel" class="cart-panel card">
+    <div class="cart-head">
+      <h2>Current bill</h2>
+      <button type="button" class="btn quiet" id="close-cart">Close</button>
+    </div>
+    <div id="cart-lines" class="stack"></div>
+    <p id="cart-empty" class="muted">Tap a dish to add it.</p>
+    <div class="totals">
+      <div><span>Subtotal</span><strong id="cart-subtotal">₹0.00</strong></div>
+    </div>
+    <button type="button" class="btn primary full" id="open-pay" disabled>Take payment</button>
+  </aside>
+</div>
+<div class="cart-bar no-print">
+  <div>
+    <strong id="bar-count">0 items</strong>
+    <span id="bar-total">₹0.00</span>
+  </div>
+  <button type="button" class="btn primary" id="open-cart">View bill</button>
+</div>
+<div id="pay-sheet" class="sheet" hidden>
+  <button type="button" class="sheet-backdrop" data-close-pay></button>
+  <div class="sheet-card pay-card">
+    <div class="cart-head">
+      <h2>Payment</h2>
+      <button type="button" class="btn quiet" data-close-pay>Close</button>
+    </div>
+    <label class="field">
+      <span>Customer name (optional)</span>
+      <input id="customer-name" maxlength="80" autocomplete="off">
+    </label>
+    <div class="two">
+      <label class="field">
+        <span>Discount</span>
+        <select id="discount-type">
+          <option value="none">None</option>
+          <option value="percent">Percent</option>
+          <option value="flat">Flat ₹</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Value</span>
+        <input id="discount-value" inputmode="decimal" value="0" disabled>
+      </label>
+    </div>
+    <div class="totals" id="pay-totals"></div>
+    <div class="pay-methods" id="pay-methods">
+      <button type="button" class="pay-choice active" data-method="cash">Cash</button>
+      <button type="button" class="pay-choice" data-method="upi">UPI</button>
+    </div>
+    <div id="cash-box">
+      <label class="field">
+        <span>Amount received</span>
+        <input id="amount-received" inputmode="decimal" placeholder="0.00">
+      </label>
+      <p id="change-line" class="change-line">Enter the cash received.</p>
+    </div>
+    <div id="upi-box" hidden>
+      <p class="muted">Ask the customer to pay the amount below. The bill stays pending until you confirm that the money has arrived.</p>
+      <p id="upi-amount" class="upi-amount"></p>
+      <img id="upi-qr" alt="UPI QR code" hidden>
+      <p id="upi-note" class="muted"></p>
+    </div>
+    <button type="button" class="btn primary full" id="confirm-pay">Save and take cash</button>
+    <button type="button" class="btn danger full" id="cancel-pending" hidden>Cancel this pending bill</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/billing.js') }}"></script>
+{% endblock %}

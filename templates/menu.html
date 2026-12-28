@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <label class="field grow">
+    <span class="sr-only">Search menu</span>
+    <input id="menu-search" type="search" placeholder="Search menu">
+  </label>
+  <label class="field">
+    <span class="sr-only">Category</span>
+    <select id="menu-filter"></select>
+  </label>
+  <button type="button" class="btn primary owner-only" id="add-item">Add item</button>
+</div>
+<form id="category-form" class="toolbar owner-only">
+  <label class="field grow">
+    <span class="sr-only">New category</span>
+    <input id="category-name" maxlength="40" placeholder="New category">
+  </label>
+  <button class="btn quiet" type="submit">Add category</button>
+</form>
+<div id="category-list" class="chips"></div>
+<div id="menu-list" class="stack"></div>
+<div id="item-modal" class="modal" hidden>
+  <button type="button" class="sheet-backdrop" data-close-item></button>
+  <form id="item-form" class="modal-card">
+    <div class="modal-head">
+      <h2 id="item-form-title">Add item</h2>
+      <button type="button" class="btn quiet" data-close-item>Close</button>
+    </div>
+    <input type="hidden" id="item-id">
+    <label class="field"><span>Name</span><input id="item-name" required maxlength="80"></label>
+    <label class="field"><span>Price (₹)</span><input id="item-price" inputmode="decimal" required></label>
+    <label class="field"><span>Category</span><select id="item-category" required></select></label>
+    <label class="check"><input type="checkbox" id="item-available" checked> Available to sell</label>
+    <label class="field"><span>Photo (optional)</span><input id="item-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+    <img id="item-preview" alt="" hidden>
+    <button class="btn primary full" type="submit">Save item</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+{% endblock %}

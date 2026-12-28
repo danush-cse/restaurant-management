@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+  <button type="button" class="btn quiet" data-range="today">Today</button>
+  <button type="button" class="btn quiet" data-range="week">This week</button>
+  <button type="button" class="btn quiet" data-range="month">This month</button>
+  <label class="field"><span>From</span><input id="from-date" type="date"></label>
+  <label class="field"><span>To</span><input id="to-date" type="date"></label>
+  <button type="button" class="btn primary" id="load-report">Show</button>
+</div>
+<div class="toolbar">
+  <a class="btn quiet" id="export-bills" href="#">Export bills CSV</a>
+  <a class="btn quiet" id="export-items" href="#">Export item sales CSV</a>
+</div>
+<section class="stat-grid" id="report-stats"></section>
+<section class="split">
+  <article class="card">
+    <h2>Sales</h2>
+    <canvas id="report-chart" height="160"></canvas>
+  </article>
+  <article class="card">
+    <h2>Cash and UPI</h2>
+    <canvas id="pay-chart" height="160"></canvas>
+  </article>
+</section>
+<section class="card">
+  <h2>Item sales</h2>
+  <div class="table-wrap">
+    <table class="responsive">
+      <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
+      <tbody id="item-sales"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}
